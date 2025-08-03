@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML编辑器</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            text-align: left;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .success-message {
+            color: green;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>卡密验证</h2>
+        <form id="cardForm">
+            <div class="form-group">
+                <label for="cardKey">请输入卡密</label>
+                <input type="text" id="cardKey" name="cardKey" required placeholder="请在这里输入卡密">
+                <div id="cardError" class="error-message"></div>
+                <div id="cardSuccess" class="success-message">验证成功，即将跳转...</div>
+            </div>
+            <button type="submit">验证</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('cardForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 清除之前的消息
+            document.getElementById('cardError').style.display = 'none';
+            document.getElementById('cardSuccess').style.display = 'none';
+            
+            const cardKey = document.getElementById('cardKey').value.trim();
+            const defaultKey = "abc123456"; // 默认卡密
+            
+            // 验证卡密
+            if (cardKey === '') {
+                document.getElementById('cardError').textContent = '请输入卡密';
+                document.getElementById('cardError').style.display = 'block';
+                return;
+            }
+            
+            if (cardKey !== defaultKey) {
+                document.getElementById('cardError').textContent = '卡密错误，请重新输入';
+                document.getElementById('cardError').style.display = 'block';
+                return;
+            }
+            
+            // 验证成功
+            document.getElementById('cardSuccess').style.display = 'block';
+            
+            // 3秒后跳转
+            setTimeout(function() {
+                window.location.href = 'https://htmlbianji.netlify.app';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
